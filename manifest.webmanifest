@@ -1,7 +1,7 @@
 {
   "name": "SCOUTVENTURE – The Ultimate Scouting Challenge",
   "short_name": "SCOUTVENTURE",
-  "start_url": "./"
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0c1f15",
   "theme_color": "#0c1f15",
