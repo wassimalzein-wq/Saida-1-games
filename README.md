@@ -6,6 +6,25 @@ It's a plain static website: HTML, CSS and JavaScript with no build step. **Fire
 
 ---
 
+## Accounts: works right away, better with Firebase
+
+Everyone signs in from the start screen:
+- **Scouts** create a username and password on the **New scout** tab. No email is needed.
+- **Leaders** sign up with their email on the **Scout leader** tab.
+
+Each scout's points, badges and progress are saved to their own account. In **Profile → Account**, anyone can **Log out** or **Delete my account**. Deleting asks for their password and permanently removes their login and progress. The troop owner's account can't be deleted.
+
+There are two ways the accounts can be stored:
+
+| | Without Firebase (works immediately) | With Firebase (recommended) |
+|---|---|---|
+| Sign in, log out, delete account | ✅ | ✅ |
+| Progress saved to the account | ✅ in that browser on that device | ✅ on any phone, iPad or PC |
+| One shared troop, live rankings across devices, live competitions | Only on that one device | ✅ |
+| Password reset by email (leaders) | ❌ | ✅ |
+
+To share one troop across all devices, connect Firebase:
+
 ## 1. Set up Firebase (about 10 minutes)
 
 1. Go to <https://console.firebase.google.com> and click **Create a project**. Google Analytics isn't needed.
@@ -15,13 +34,15 @@ It's a plain static website: HTML, CSS and JavaScript with no build step. **Fire
 5. **Connect the website:**
    1. Go to **Project settings** (the gear icon) → **Your apps** and click the web icon `</>`.
    2. Give it a name and click **Register app**. You don't need Firebase Hosting.
-   3. Copy the `firebaseConfig` values into [`js/firebase-config.js`](js/firebase-config.js), replacing the `YOUR_...` placeholders.
+   3. Copy the `firebaseConfig` values into [`firebase-config.js`](firebase-config.js), replacing the `YOUR_...` placeholders.
+
+> If you set up Firebase before this update, paste the new `firestore.rules` into Firebase again. It now lets scouts delete their own account.
 
 > The Firebase config is not a secret. Anyone can see it in the browser. Your data is protected by the rules from step 4.
 
 ## 2. Put it on GitHub
 
-**Option A: in the browser.** Create a new repository on <https://github.com/new>. Click **uploading an existing file** and drag in everything from this folder, including the `css` and `js` folders. Then click **Commit changes**.
+**Option A: in the browser.** Create a new repository on <https://github.com/new>. Click **uploading an existing file** and drag in every file from this folder. Then click **Commit changes**.
 
 **Option B: with git.**
 ```bash
@@ -81,7 +102,7 @@ Several tablets can do this at once, and live competitions work on all of them.
 | Demo mode | Try everything with a sample troop on one device, without signing in |
 
 ## Changing the content
-- Questions are in [`js/content.js`](js/content.js). Each one looks like this:
+- Questions are in [`content.js`](content.js). Each one looks like this:
   ```js
   ['question', ['correct answer', 'wrong', 'wrong', 'wrong'], hard (0 or 1), 'explanation']
   ```
@@ -92,18 +113,18 @@ Several tablets can do this at once, and live competitions work on all of them.
 ```bash
 npx serve .
 ```
-Then open the address it prints. Add `localhost` to Firebase's authorized domains if it isn't there already. Without a Firebase config, the site runs in demo mode.
+Then open the address it prints. Add `localhost` to Firebase's authorized domains if it isn't there already. Without a Firebase config, sign-in uses device accounts, and demo mode is still available.
 
 ## Files
 ```
 index.html            page shell, loads everything
-css/style.css         design
-js/firebase-config.js YOUR Firebase settings (edit this)
-js/backend.js         connects to Firebase
-js/content.js         question banks, Morse/semaphore/phonetic tables
-js/app.js             sign-in, data sync, scoring, badges, main screens
-js/games.js           challenge engine, games, missions, daily mission, wheel
-js/leader.js          live competitions and Leader HQ
+style.css             design
+firebase-config.js    YOUR Firebase settings (edit this)
+backend.js            sign-in and data: Firebase, or device accounts when Firebase isn't set up
+content.js            question banks, Morse/semaphore/phonetic tables
+app.js                sign-in, data sync, scoring, badges, main screens
+games.js              challenge engine, games, missions, daily mission, wheel
+leader.js             live competitions and Leader HQ
 firestore.rules       database security rules (paste into Firebase)
 vercel.json           hosting settings
 manifest.webmanifest  "Add to Home Screen" support
